@@ -1,0 +1,17 @@
+name: torvon
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write # upload findings to code scanning
+  pull-requests: read # annotate changed files first
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: TorvonHQ/scan-action@v1
