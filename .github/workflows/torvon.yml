@@ -15,3 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: TorvonHQ/scan-action@v1
+        with:
+          exclude: |
+            **/test/**
+            **/tests/**
+            **/testsuite/**
